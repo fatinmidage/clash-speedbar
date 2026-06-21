@@ -6,7 +6,9 @@
 
 **Architecture:** Use a Swift Package with a testable `ClashSpeedbarCore` library and a small AppKit executable target. Core owns config parsing, Clash API calls, status formatting, and refresh orchestration; AppKit only owns the status item, menu, timer, and quit action.
 
-**Tech Stack:** Swift Package Manager, Swift, Foundation, XCTest, AppKit, Clash REST API.
+**Tech Stack:** Swift Package Manager, Swift, Foundation, Swift Testing, AppKit, Clash REST API.
+
+**Local toolchain note:** This machine's Command Line Tools installation cannot run `/Library/Developer/CommandLineTools/usr/bin/swift-package` directly because its rpath does not include SwiftPM frameworks that are present under `/Library/Developer/CommandLineTools/usr/lib/swift/pm`. It also does not provide XCTest. Use Swift Testing for unit tests. Until Command Line Tools is repaired, validate with a copied `swift-test`/`swift-build` plus explicit `DYLD_*` paths instead of plain `swift test`.
 
 ---
 
