@@ -61,6 +61,10 @@ public struct ClashConfigReader: ClashConfigReading {
 
     private func scalarValue(for key: String, in yaml: String) -> String? {
         for rawLine in yaml.split(separator: "\n", omittingEmptySubsequences: false) {
+            if rawLine.first == " " || rawLine.first == "\t" {
+                continue
+            }
+
             let line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !line.isEmpty, !line.hasPrefix("#") else {
                 continue

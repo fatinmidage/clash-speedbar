@@ -38,6 +38,21 @@ import Testing
     #expect(config.controllerURL.absoluteString == "http://127.0.0.1:9097")
 }
 
+@Test func ignoresIndentedNestedKeys() throws {
+    let yaml = """
+    nested:
+      external-controller: 10.0.0.1:9999
+      secret: nested-secret
+    external-controller: 127.0.0.1:9097
+    secret: top-secret
+    """
+
+    let config = try ClashConfigReader().parse(yaml)
+
+    #expect(config.controllerURL.absoluteString == "http://127.0.0.1:9097")
+    #expect(config.secret == "top-secret")
+}
+
 @Test func throwsWhenExternalControllerIsMissing() {
     let yaml = """
     mixed-port: 7897
