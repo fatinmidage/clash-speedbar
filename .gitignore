@@ -1,4 +1,5 @@
 .build/
 .swiftpm/
 .superpowers/
+.worktrees/
 .DS_Store
