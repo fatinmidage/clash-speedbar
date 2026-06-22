@@ -9,10 +9,20 @@ import Testing
     #expect(formatter.abbreviation(for: "Singapore SG Relay") == "SG")
 }
 
-@Test func abbreviatesUnknownRegionByFirstSixCharacters() {
+@Test func abbreviatesCommonRegionNamesFromNodeNames() {
     let formatter = StatusFormatter()
 
-    #expect(formatter.abbreviation(for: "自定义节点ABC") == "自定义节点A")
+    #expect(formatter.abbreviation(for: "日本 东京 01 Premium") == "JP")
+    #expect(formatter.abbreviation(for: "Hong Kong 02 Premium") == "HK")
+    #expect(formatter.abbreviation(for: "美国 Los Angeles Premium") == "US")
+    #expect(formatter.abbreviation(for: "台灣 Taipei 01") == "TW")
+    #expect(formatter.abbreviation(for: "Germany Frankfurt 01") == "DE")
+}
+
+@Test func keepsUnknownRegionNodeName() {
+    let formatter = StatusFormatter()
+
+    #expect(formatter.abbreviation(for: "自定义节点ABC") == "自定义节点ABC")
 }
 
 @Test func formatsFastDelayAsGreenStatus() {
