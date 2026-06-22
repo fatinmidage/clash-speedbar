@@ -854,7 +854,7 @@ git commit -m "feat: format menu bar status"
 - Create: `Sources/ClashSpeedbarCore/RefreshService.swift`
 - Create: `Tests/ClashSpeedbarCoreTests/RefreshServiceTests.swift`
 
-- [ ] **Step 1: Write failing refresh service tests**
+- [x] **Step 1: Write failing refresh service tests**
 
 Write `Tests/ClashSpeedbarCoreTests/RefreshServiceTests.swift`:
 
@@ -1001,7 +1001,7 @@ private struct StubClientFactory: ClashClientMaking {
 }
 ```
 
-- [ ] **Step 2: Run refresh tests and verify they fail for missing symbols**
+- [x] **Step 2: Run refresh tests and verify they fail for missing symbols**
 
 Run:
 
@@ -1011,7 +1011,7 @@ swift test --filter RefreshServiceTests
 
 Expected: FAIL because `AppConstants`, `RefreshService`, `ClashClientMaking`, and `DefaultClashClientFactory` are not defined.
 
-- [ ] **Step 3: Add app constants**
+- [x] **Step 3: Add app constants**
 
 Write `Sources/ClashSpeedbarCore/AppConstants.swift`:
 
@@ -1026,7 +1026,7 @@ public enum AppConstants {
 }
 ```
 
-- [ ] **Step 4: Implement refresh service**
+- [x] **Step 4: Implement refresh service**
 
 Write `Sources/ClashSpeedbarCore/RefreshService.swift`:
 
@@ -1109,7 +1109,7 @@ public final class RefreshService {
 }
 ```
 
-- [ ] **Step 5: Run refresh tests**
+- [x] **Step 5: Run refresh tests**
 
 Run:
 
@@ -1119,7 +1119,7 @@ swift test --filter RefreshServiceTests
 
 Expected: PASS.
 
-- [ ] **Step 6: Run all tests**
+- [x] **Step 6: Run all tests**
 
 Run:
 
