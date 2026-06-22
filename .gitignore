@@ -2,4 +2,5 @@
 .swiftpm/
 .superpowers/
 .worktrees/
+dist/
 .DS_Store
