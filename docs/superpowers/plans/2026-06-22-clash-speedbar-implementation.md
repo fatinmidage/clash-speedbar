@@ -1344,7 +1344,9 @@ swift test
 swift build
 ```
 
-Expected: both commands succeed.
+Expected: both commands succeed on a healthy Command Line Tools install.
+
+On this machine, plain `swift test`/`swift build` are replaced by the temporary `swift-test`/`swift-build` commands described in the Local toolchain note above. The recorded verification used that temporary SwiftPM path and passed.
 
 - [x] **Step 2: Launch the app**
 
@@ -1442,5 +1444,7 @@ swift test
 swift build
 # build succeeds
 ```
+
+On this machine, use the temporary `swift-test`/`swift-build` commands from the Local toolchain note instead of plain `swift test`/`swift build`.
 
 The `.superpowers/` directory may remain locally ignored by `.gitignore`; it must not appear in normal `git status --short` output.
