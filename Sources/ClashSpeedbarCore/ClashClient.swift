@@ -37,7 +37,10 @@ struct ClashClient: ClashClientProtocol {
         let path = "/proxies/\(Self.encodePathSegment(proxyName))/delay"
         return try makeRequest(
             path: path,
-            percentEncodedQuery: "timeout=\(timeout)&url=\(testURL.absoluteString)"
+            queryItems: [
+                URLQueryItem(name: "timeout", value: String(timeout)),
+                URLQueryItem(name: "url", value: testURL.absoluteString)
+            ]
         )
     }
 
@@ -59,14 +62,14 @@ struct ClashClient: ClashClientProtocol {
         return try decoder.decode(DelayResponse.self, from: data).delay
     }
 
-    private func makeRequest(path: String, percentEncodedQuery: String? = nil) throws -> URLRequest {
+    private func makeRequest(path: String, queryItems: [URLQueryItem] = []) throws -> URLRequest {
         guard var components = URLComponents(url: config.controllerURL, resolvingAgainstBaseURL: false) else {
             throw ClashAPIError.invalidURL
         }
 
         let basePath = components.percentEncodedPath.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         components.percentEncodedPath = basePath.isEmpty ? path : "/\(basePath)\(path)"
-        components.percentEncodedQuery = percentEncodedQuery
+        components.queryItems = queryItems.isEmpty ? nil : queryItems
 
         guard let url = components.url else {
             throw ClashAPIError.invalidURL

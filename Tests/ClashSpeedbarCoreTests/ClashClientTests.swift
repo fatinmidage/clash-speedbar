@@ -52,6 +52,32 @@ private final class StubHTTPClient: HTTPClient {
     #expect(request.value(forHTTPHeaderField: "Authorization") == nil)
 }
 
+@Test func makeDelayRequestKeepsAmpersandInsideTestURLQueryValue() throws {
+    let client = ClashClient(
+        config: ClashConfig(
+            controllerURL: try #require(URL(string: "http://127.0.0.1:9097")),
+            secret: nil
+        ),
+        httpClient: StubHTTPClient(response: HTTPResponse(statusCode: 200, data: Data()))
+    )
+
+    let request = try client.makeDelayRequest(
+        proxyName: "JP 01",
+        timeout: 5000,
+        testURL: try #require(URL(string: "https://example.com/check?a=1&b=2"))
+    )
+    let requestURL = try #require(request.url)
+    let queryItems = try #require(
+        URLComponents(url: requestURL, resolvingAgainstBaseURL: false)?.queryItems
+    )
+
+    #expect(queryItems.count == 2)
+    #expect(queryItems[0].name == "timeout")
+    #expect(queryItems[0].value == "5000")
+    #expect(queryItems[1].name == "url")
+    #expect(queryItems[1].value == "https://example.com/check?a=1&b=2")
+}
+
 @Test func currentNodeReadsNowValue() async throws {
     let httpClient = StubHTTPClient(
         response: HTTPResponse(
