@@ -1335,7 +1335,7 @@ git commit -m "feat: add native menu bar app"
 **Files:**
 - Modify: `docs/superpowers/plans/2026-06-22-clash-speedbar-implementation.md`
 
-- [ ] **Step 1: Run full automated verification**
+- [x] **Step 1: Run full automated verification**
 
 Run:
 
@@ -1346,7 +1346,7 @@ swift build
 
 Expected: both commands succeed.
 
-- [ ] **Step 2: Launch the app**
+- [x] **Step 2: Launch the app**
 
 Run:
 
@@ -1356,7 +1356,7 @@ swift run ClashSpeedbar
 
 Expected: command keeps running because the app is alive in the menu bar.
 
-- [ ] **Step 3: Verify Clash running state**
+- [x] **Step 3: Verify Clash running state**
 
 With Clash Verge Rev running, inspect the macOS menu bar.
 
@@ -1368,7 +1368,7 @@ JP 86ms
 
 The exact node prefix and delay can differ.
 
-- [ ] **Step 4: Verify menu actions**
+- [x] **Step 4: Verify menu actions**
 
 Click the menu bar text.
 
@@ -1383,13 +1383,15 @@ Click `Refresh Now`.
 
 Expected: text refreshes without app crash.
 
-- [ ] **Step 5: Verify quit action**
+- [x] **Step 5: Verify quit action**
 
 Click `Quit`.
 
 Expected: app exits and `swift run ClashSpeedbar` returns to the shell.
 
 - [ ] **Step 6: Verify Clash stopped state**
+
+Not executed yet. Stopping Clash Verge Rev would disrupt the user's active proxy/network session, so this remains unchecked until the user explicitly wants that live interruption. The connection-failure behavior is covered by `connectionFailureMapsToClashOff`.
 
 Stop Clash Verge Rev or stop its core process, then run:
 
