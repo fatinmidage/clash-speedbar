@@ -1145,7 +1145,7 @@ git commit -m "feat: orchestrate clash refresh"
 - Create: `Sources/ClashSpeedbar/AppDelegate.swift`
 - Create: `Sources/ClashSpeedbar/MenuBarController.swift`
 
-- [ ] **Step 1: Run all tests before UI integration**
+- [x] **Step 1: Run all tests before UI integration**
 
 Run:
 
@@ -1155,7 +1155,7 @@ swift test
 
 Expected: PASS.
 
-- [ ] **Step 2: Replace executable entry point**
+- [x] **Step 2: Replace executable entry point**
 
 Write `Sources/ClashSpeedbar/main.swift`:
 
@@ -1170,7 +1170,7 @@ app.setActivationPolicy(.accessory)
 app.run()
 ```
 
-- [ ] **Step 3: Add app delegate**
+- [x] **Step 3: Add app delegate**
 
 Write `Sources/ClashSpeedbar/AppDelegate.swift`:
 
@@ -1189,7 +1189,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 ```
 
-- [ ] **Step 4: Add menu bar controller**
+- [x] **Step 4: Add menu bar controller**
 
 Write `Sources/ClashSpeedbar/MenuBarController.swift`:
 
@@ -1301,7 +1301,7 @@ private extension MenuTextColor {
 }
 ```
 
-- [ ] **Step 5: Build the executable**
+- [x] **Step 5: Build the executable**
 
 Run:
 
@@ -1311,7 +1311,7 @@ swift build
 
 Expected: build succeeds and produces `.build/debug/ClashSpeedbar`.
 
-- [ ] **Step 6: Run all tests**
+- [x] **Step 6: Run all tests**
 
 Run:
 
@@ -1321,7 +1321,7 @@ swift test
 
 Expected: PASS.
 
-- [ ] **Step 7: Commit AppKit menu bar app**
+- [x] **Step 7: Commit AppKit menu bar app**
 
 Run:
 
