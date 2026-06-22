@@ -6,6 +6,7 @@ final class MenuBarController: NSObject {
     private let statusItem: NSStatusItem
     private var timer: Timer?
     private var refreshTask: Task<Void, Never>?
+    private var refreshGeneration = 0
 
     init(refreshService: RefreshService) {
         self.refreshService = refreshService
@@ -65,6 +66,8 @@ final class MenuBarController: NSObject {
 
     private func refreshNow() {
         refreshTask?.cancel()
+        refreshGeneration += 1
+        let currentGeneration = refreshGeneration
 
         refreshTask = Task { [weak self] in
             guard let self else {
@@ -74,6 +77,10 @@ final class MenuBarController: NSObject {
             let status = await refreshService.refresh()
 
             await MainActor.run {
+                guard currentGeneration == self.refreshGeneration, !Task.isCancelled else {
+                    return
+                }
+
                 self.apply(status)
             }
         }
